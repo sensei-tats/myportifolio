@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Marketing Portfolio - Tatenda Leeroy Matengah</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #2d2d2d 100%);
+            min-height: 100vh;
+            color: #ffffff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 50px;
+            border: 2px solid rgba(56, 178, 172, 0.3);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(56, 178, 172, 0.1), transparent 70%);
+            pointer-events: none;
+        }
+
+        .profile-image {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #38b2ac 0%, #3182ce 50%, #805ad5 100%);
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(56, 178, 172, 0.4);
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            text-shadow: 0 3px 15px rgba(56, 178, 172, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .subtitle {
+            color: #38b2ac;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        .experience-line {
+            color: #cbd5e0;
+            font-size: 1em;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-item {
+            color: #e2e8f0;
+            text-decoration: none;
+            padding: 12px 25px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(56, 178, 172, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-item:hover {
+            background: linear-gradient(135deg, #38b2ac, #3182ce);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(56, 178, 172, 0.5);
+            color: white;
+            border-color: rgba(56, 178, 172, 0.8);
+        }
+
+        .about-section {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 50px;
+            border: 2px solid rgba(56, 178, 172, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .about-section h2 {
+            color: #38b2ac;
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            text-align: center;
+            text-shadow: 0 2px 10px rgba(56, 178, 172, 0.4);
+        }
+
+        .about-text {
+            color: #cbd5e0;
+            font-size: 1.1em;
+            line-height: 1.8;
+            text-align: justify;
+            margin-bottom: 20px;
+        }
+
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .stat-card {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 35px;
+            text-align: center;
+            border: 2px solid rgba(56, 178, 172, 0.2);
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #38b2ac, #3182ce, #805ad5);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(56, 178, 172, 0.3);
+            border-color: rgba(56, 178, 172, 0.6);
+        }
+
+        .stat-number {
+            font-size: 2.8em;
+            font-weight: bold;
+            color: #38b2ac;
+            margin-bottom: 10px;
+            text-shadow: 0 3px 15px rgba(56, 178, 172, 0.4);
+        }
+
+        .stat-label {
+            color: #e2e8f0;
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            color: #ffffff;
+            font-size: 2.5em;
+            margin-bottom: 35px;
+            text-align: center;
+            text-shadow: 0 3px 15px rgba(56, 178, 172, 0.3);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 35px;
+        }
+
+        .project-card {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 35px;
+            border: 2px solid rgba(56, 178, 172, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #38b2ac, #3182ce, #805ad5, #48bb78);
+        }
+
+        .project-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px rgba(56, 178, 172, 0.3);
+            border-color: rgba(56, 178, 172, 0.6);
+        }
+
+        .project-type {
+            display: inline-block;
+            background: linear-gradient(135deg, #38b2ac, #3182ce);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(56, 178, 172, 0.4);
+        }
+
+        .project-title {
+            color: #ffffff;
+            font-size: 1.6em;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .project-description {
+            color: #cbd5e0;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .project-metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .metric {
+            text-align: center;
+            padding: 18px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 15px;
+            border: 1px solid rgba(56, 178, 172, 0.3);
+        }
+
+        .metric-value {
+            font-size: 1.9em;
+            font-weight: bold;
+            color: #38b2ac;
+            text-shadow: 0 2px 10px rgba(56, 178, 172, 0.4);
+        }
+
+        .metric-label {
+            color: #a0aec0;
+            font-size: 0.9em;
+        }
+
+        .project-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .tool-tag {
+            background: rgba(56, 178, 172, 0.2);
+            color: #38b2ac;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            border: 1px solid rgba(56, 178, 172, 0.3);
+            font-weight: 500;
+        }
+
+        .skills-section {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 45px;
+            border: 2px solid rgba(56, 178, 172, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+        }
+
+        .skill-category {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid rgba(56, 178, 172, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            border-color: rgba(56, 178, 172, 0.5);
+            transform: translateY(-5px);
+        }
+
+        .skill-category h3 {
+            color: #38b2ac;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            text-shadow: 0 2px 10px rgba(56, 178, 172, 0.4);
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            color: #cbd5e0;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(56, 178, 172, 0.2);
+            transition: color 0.3s ease;
+        }
+
+        .skill-list li:hover {
+            color: #38b2ac;
+        }
+
+        .skill-list li:last-child {
+            border-bottom: none;
+        }
+
+        .experience-section {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 45px;
+            border: 2px solid rgba(56, 178, 172, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 50px;
+        }
+
+        .experience-item {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid rgba(56, 178, 172, 0.2);
+            margin-bottom: 25px;
+        }
+
+        .experience-item h3 {
+            color: #38b2ac;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .experience-period {
+            color: #805ad5;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .experience-description {
+            color: #cbd5e0;
+            line-height: 1.7;
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px;
+            margin-top: 50px;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            border: 2px solid rgba(56, 178, 172, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        footer p {
+            color: #cbd5e0;
+            margin-bottom: 25px;
+            font-size: 1.2em;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #38b2ac 0%, #3182ce 50%, #805ad5 100%);
+            color: white;
+            padding: 18px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(56, 178, 172, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(56, 178, 172, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2.2em;
+            }
+            
+            .contact-info {
+                gap: 15px;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .project-metrics {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-section {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="profile-image">TM</div>
+            <h1>Tatenda Leeroy Matengah</h1>
+            <p class="subtitle">Digital Marketing Student & Creative Strategist</p>
+            <p class="experience-line">Former Gene Insurance • Currently @ Uncommon.org • Graduating Soon</p>
+            <div class="contact-info">
+                <a href="mailto:tatendaleeroy64@gmail.com" class="contact-item">tatendaleeroy64@gmail.com</a>
+                <a href="tel:+263782421226" class="contact-item">+263 78 242 1226</a>
+                <a href="#" class="contact-item">LinkedIn Profile</a>
+                <a href="#" class="contact-item">Next Era</a>
+            </div>
+        </header>
+
+        <section class="about-section">
+            <h2>About Me</h2>
+            <p class="about-text">
+                I am currently pursuing a <strong>Digital Marketing course with Uncommon.org</strong>, where I'm building a strong foundation in modern marketing strategies. My learning journey combines both practical projects and theoretical knowledge, giving me hands-on experience with tools and techniques that drive real business results for Zimbabwean brands.
+            </p>
+            <p class="about-text">
+                I also hold a <strong>Graphic Design Certificate from Alison</strong>, which allows me to blend creativity with marketing — producing visually appealing, professional content that strengthens brand identity. This mix of creativity and strategy gives me an edge in executing marketing campaigns that are not only data-driven but also engaging.
+            </p>
+            <p class="about-text">
+                With 2 years of professional experience at Gene Insurance Company, I understand business operations and client relationships, which helps me create marketing strategies that actually work in the Zimbabwean market.
+            </p>
+        </section>
+
+        <section class="stats-section">
+            <div class="stat-card">
+                <div class="stat-number">2</div>
+                <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">6</div>
+                <div class="stat-label">Learning Projects</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">3</div>
+                <div class="stat-label">Brands Studied</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">85%</div>
+                <div class="stat-label">Course Progress</div>
+            </div>
+        </section>
+
+        <section class="experience-section">
+            <h2 class="section-title">Professional Experience</h2>
+            <div class="experience-item">
+                <h3>Insurance Professional</h3>
+                <p class="experience-period">Gene Insurance Company • 2019 - 2021</p>
+                <p class="experience-description">
+                    Gained valuable experience in client relationship management, understanding customer needs, and communicating complex information clearly. This experience taught me the importance of building trust and delivering results - skills that directly translate to effective digital marketing strategies.
+                </p>
+            </div>
+            <div class="experience-item">
+                <h3>Digital Marketing Student</h3>
+                <p class="experience-period">Uncommon.org • 2024 - Present</p>
+                <p class="experience-description">
+                    Currently completing comprehensive digital marketing training covering SEO, SEM, social media strategy, content marketing, email automation, and paid advertising. Hands-on projects include real brand analysis and campaign development for Zimbabwean companies.
+                </p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <span class="project-type">Local Brand Strategy</span>
+                    <h3 class="project-title">Choppies Digital Audit & Strategy</h3>
+                    <p class="project-description">
+                        Conducted digital marketing analysis for Choppies supermarket as a learning project. Reviewed their online presence, identified improvement opportunities, and developed basic social media recommendations as part of coursework.
+                    </p>
+                    <div class="project-metrics">
+                        <div class="metric">
+                            <div class="metric-value">12</div>
+                            <div class="metric-label">Key Insights</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">3</div>
+                            <div class="metric-label">Platforms Reviewed</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">8</div>
+                            <div class="metric-label">Recommendations</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">5</div>
+                            <div class="metric-label">Improvement Areas</div>
+                        </div>
+                    </div>
+                    <div class="project-tools">
+                        <span class="tool-tag">Website Audit</span>
+                        <span class="tool-tag">Social Media Analysis</span>
+                        <span class="tool-tag">SEO Basics</span>
+                        <span class="tool-tag">Content Strategy</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="project-type">Restaurant Marketing</span>
+                    <h3 class="project-title">Chicken Inn Social Campaign</h3>
+                    <p class="project-description">
+                        Developed practice social media campaign for Chicken Inn as part of coursework. Created content ideas and basic visual concepts focusing on local culture and community engagement.
+                    </p>
+                    <div class="project-metrics">
+                        <div class="metric">
+                            <div class="metric-value">10</div>
+                            <div class="metric-label">Content Ideas</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">2</div>
+                            <div class="metric-label">Platforms</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">30</div>
+                            <div class="metric-label">Days Planned</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">5</div>
+                            <div class="metric-label">Design Concepts</div>
+                        </div>
+                    </div>
+                    <div class="project-tools">
+                        <span class="tool-tag">Content Planning</span>
+                        <span class="tool-tag">Canva Design</span>
+                        <span class="tool-tag">Social Media</span>
+                        <span class="tool-tag">Brand Voice</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="project-type">Technical Analysis</span>
+                    <h3 class="project-title">Website Performance Audits</h3>
+                    <p class="project-description">
+                        Learning to use professional tools like Screaming Frog and GTmetrix for website analysis. Practiced on local business websites to understand performance issues and basic SEO principles.
+                    </p>
+                    <div class="project-metrics">
+                        <div class="metric">
+                            <div class="metric-value">4</div>
+                            <div class="metric-label">Websites Analyzed</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">25</div>
+                            <div class="metric-label">Issues Identified</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">3</div>
+                            <div class="metric-label">Tools Learned</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">4</div>
+                            <div class="metric-label">Practice Reports</div>
+                        </div>
+                    </div>
+                    <div class="project-tools">
+                        <span class="tool-tag">Screaming Frog</span>
+                        <span class="tool-tag">GTmetrix</span>
+                        <span class="tool-tag">SEO Audit</span>
+                        <span class="tool-tag">Performance</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="project-type">Creative Design</span>
+                    <h3 class="project-title">Brand Identity Projects</h3>
+                    <p class="project-description">
+                        Applied graphic design skills to create practice marketing materials including social media posts and basic flyers. Focus on clean, professional designs suitable for local businesses.
+                    </p>
+                    <div class="project-metrics">
+                        <div class="metric">
+                            <div class="metric-value">8</div>
+                            <div class="metric-label">Designs Created</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">2</div>
+                            <div class="metric-label">Brand Styles</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">3</div>
+                            <div class="metric-label">Design Types</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">2</div>
+                            <div class="metric-label">Primary Tools</div>
+                        </div>
+                    </div>
+                    <div class="project-tools">
+                        <span class="tool-tag">Canva</span>
+                        <span class="tool-tag">Photoshop</span>
+                        <span class="tool-tag">Figma</span>
+                        <span class="tool-tag">Brand Design</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Skills & Competencies</h2>
+            <div class="skills-section">
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3>
+                            <svg width="20" height="20" style="margin-right: 10px; vertical-align: text-bottom;" viewBox="0 0 24 24" fill="none" stroke="#38b2ac" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M2 12h20"></path>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                            </svg>
+                            Digital Marketing Fundamentals
+                        </h3>
+                        <ul class="skill-list">
+                            <li>SEO & SEM Strategy</li>
+                            <li>Content Creation & Strategy</li>
+                            <li>Social Media Marketing</li>
+                            <li>Email Marketing Campaigns</li>
+                            <li>Google & Facebook Ads Basics</li>
+                            <li>Marketing Analytics</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h3>
+                            <svg width="20" height="20" style="margin-right: 10px; vertical-align: text-bottom;" viewBox="0 0 24 24" fill="none" stroke="#38b2ac" stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                                <path d="M2 17l10 5 10-5"></path>
+                                <path d="M2 12l10 5 10-5"></path>
+                            </svg>
+                            Creative Design
+                        </h3>
+                        <ul class="skill-list">
+                            <li>Graphic Design (Alison Certified)</li>
+                            <li>Canva Pro User</li>
+                            <li>Adobe Photoshop Basics</li>
+                            <li>Figma Fundamentals</li>
+                            <li>Brand Identity Design</li>
+                            <li>Social Media Assets</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h3>
+                            <svg width="20" height="20" style="margin-right: 10px; vertical-align: text-bottom;" viewBox="0 0 24 24" fill="none" stroke="#38b2ac" stroke-width="2">
+                                <polyline points="22,12 18,12 15,21 9,3 6,12 2,12"></polyline>
+                            </svg>
+                            Technical & Analytics
+                        </h3>
+                        <ul class="skill-list">
+                            <li>Website Audits (Screaming Frog)</li>
+                            <li>Performance Testing (GTmetrix)</li>
+                            <li>Google Analytics Basics</li>
+                            <li>SEO Technical Analysis</li>
+                            <li>Conversion Tracking</li>
+                            <li>Reporting & Insights</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h3>
+                            <svg width="20" height="20" style="margin-right: 10px; vertical-align: text-bottom;" viewBox="0 0 24 24" fill="none" stroke="#38b2ac" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            Local Market Knowledge
+                        </h3>
+                        <ul class="skill-list">
+                            <li>Zimbabwean Consumer Behavior</li>
+                            <li>Local Business Challenges</li>
+                            <li>Cultural Marketing Sensitivity</li>
+                            <li>Mobile-First Strategies</li>
+                            <li>Cost-Effective Solutions</li>
+                            <li>Community Engagement</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Ready to bring fresh digital marketing ideas to your Zimbabwean brand?</p>
+            <a href="mailto:tatendaleeroy64@gmail.com" class="cta-button">Let's Discuss Your Project</a>
+        </footer>
+    </div>
+</body>
+</html>
